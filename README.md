@@ -127,7 +127,7 @@ web/             index.html · customize.html · styles.css · catalog.js · log
                  configurator.js · hy4-flash.js · api-client.js · cart.js · serve.mjs
 server/          api.mjs · store.mjs · db.mjs · catalog-store.mjs
 db/              schema.sql · seed.sql
-test/            logic.test.js
+test/            logic.test.js · browser-interaction.html
 docs/            ARCHITECTURE.md · OPTIMIZATION.md
 ```
 

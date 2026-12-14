@@ -27,7 +27,7 @@ createServer(async (req, res) => {
   const urlPath = decodeURIComponent(url.pathname);
   let rel = normalize(urlPath).replace(/^[/\\]+/, '');
   if (rel === '' || rel === 'web' || rel === 'web/') rel = 'web/index.html';
-  else if (!rel.startsWith('web') && !rel.startsWith('design-tokens') && !rel.startsWith('docs') && !rel.startsWith('db')) rel = 'web/' + rel;
+  else if (!rel.startsWith('web') && !rel.startsWith('design-tokens') && !rel.startsWith('docs') && !rel.startsWith('db') && !rel.startsWith('test')) rel = 'web/' + rel;
   const file = join(ROOT, rel);
   if (!file.startsWith(ROOT)) { res.writeHead(403).end('Forbidden'); return; }
 

@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8"><title>interaction harness</title></head>
+<body style="margin:0"><pre id="out">running</pre>
+<iframe id="f" src="../web/index.html" style="width:1400px;height:1000px;border:0"></iframe>
+<script>
+const f = document.getElementById('f');
+f.addEventListener('load', async () => {
+  const d = f.contentDocument, w = f.contentWindow;
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const log = [];
+  await wait(900);
+
+  const add = d.querySelector('[data-add]');
+  log.push('add button found: ' + Boolean(add));
+  add && add.click();
+  await wait(300);
+  log.push('cart badge after add: ' + d.querySelector('.cart-count')?.textContent);
+  d.querySelector('#cart-btn').click();
+  await wait(300);
+  log.push('cart drawer open: ' + d.querySelector('#cart-drawer')?.classList.contains('is-open'));
+  log.push('cart body has item: ' + Boolean(d.querySelector('.drawer-item')));
+  d.querySelector('#cart-close').click();
+  await wait(150);
+  log.push('cart closed via button: ' + !d.querySelector('#cart-drawer')?.classList.contains('is-open'));
+
+  d.querySelector('#search-btn').click();
+  await wait(200);
+  log.push('search overlay open: ' + d.querySelector('#search-overlay')?.classList.contains('is-open'));
+  const input = d.querySelector('#search-input');
+  input.value = 'gravel';
+  input.dispatchEvent(new w.Event('input', { bubbles: true }));
+  await wait(900);
+  log.push('search results for gravel: ' + d.querySelectorAll('.search-result').length);
+  log.push('first result: ' + (d.querySelector('.search-result .meta b')?.textContent || '').trim());
+  d.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+  await wait(150);
+  log.push('search closed via Escape: ' + !d.querySelector('#search-overlay')?.classList.contains('is-open'));
+
+  document.getElementById('out').textContent = log.join('\n');
+});
+</script></body></html>

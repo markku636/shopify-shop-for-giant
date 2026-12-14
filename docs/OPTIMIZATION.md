@@ -65,10 +65,20 @@ Schema + seed applied cleanly: 10 products, 6 groups, 31 options, 8 compatibilit
 
 PG-backed API verified end-to-end: `/api/health` → `postgresql`; `/api/products`, `/api/configurator`, `/api/tokens` return PG data; a TCR build with Ultegra Di2 + CADEX 50 + 2 add-ons was written as `GB-TCR-M-BLUE-DRAGONFLY-ULTEGRA-DI2-CADEX-50` → `$5,960`, `7.18 kg`, with 6 `custom_build_item` rows; an incompatible Dura-Ace/Revolt payload was rejected with `422`. Headless Chrome against the PG server shows `option source: postgresql`, 6 groups and 8 swatches.
 
+## Browser interaction check
+
+`test/browser-interaction.html` is a permanent harness: it embeds the storefront in an iframe and clicks add-to-cart, opens/closes the drawer, types in the search overlay and presses Escape. Run it in headless Chrome while `npm run dev` is up:
+
+```
+chrome --headless=new --disable-gpu --no-sandbox --virtual-time-budget=12000 \
+  --dump-dom http://localhost:3000/test/browser-interaction.html
+```
+
+Latest result: cart badge `1`, drawer opens and closes, search finds 2 results for `gravel` (first: Revolt Advanced 0), Escape closes the overlay.
+
 ## Still unverified / next
 
 1. Real Hy4 flash call with `HY4_FLASH_API_KEY` (no key in this environment).
 2. Checkout/payment, customer accounts, inventory, i18n catalogs.
 3. Production migration: Next.js 16 Route Handlers, cache tags, zod argument parsing, answer-engine surface (see `docs/ARCHITECTURE.md`).
-4. Browser interaction automation beyond DOM/render checks (search overlay, cart drawer clicks).
-5. Keep the hourly automation (to 20:00) focused on the above; stop the temporary PG container when done.
+4. Re-run the harness after any UI change; stop the temporary PG container (`docker rm -f giant-pg-verify`) when done.
