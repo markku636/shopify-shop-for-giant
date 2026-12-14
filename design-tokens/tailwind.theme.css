@@ -1,0 +1,149 @@
+/* ==========================================================================
+   Tailwind CSS 4 theme bridge
+   Drop this into app/globals.css (or @import it) when the Next.js storefront is
+   scaffolded from vercel/shop. Their AGENTS.md requires globals.css to hold
+   only @theme tokens, resets, keyframes and shared utilities — this file is
+   exactly that token layer.
+
+   `@theme inline` is deliberate: utilities resolve straight to the CSS custom
+   properties in tokens.css, so switching .context-* on a parent element
+   re-themes Tailwind utilities too.
+   ========================================================================== */
+
+@import "tailwindcss";
+@import "./tokens.css";
+
+@theme inline {
+  /* Colors: brand */
+  --color-giant: var(--color-brand-giant-blue);
+  --color-giant-hover: var(--color-brand-giant-blue-hover);
+  --color-electric: var(--color-brand-electric-blue);
+  --color-aqua: var(--color-brand-aqua);
+  --color-sky: var(--color-brand-sky);
+  --color-footer: var(--color-brand-footer-navy);
+  --color-tensio: var(--color-tensio-lime);
+
+  /* Colors: neutral ramp */
+  --color-ink: var(--color-neutral-1000);
+  --color-coal: var(--color-neutral-900);
+  --color-slate: var(--color-neutral-700);
+  --color-hairline: var(--color-neutral-200);
+  --color-mist: var(--color-neutral-150);
+  --color-fog: var(--color-neutral-100);
+  --color-paper: var(--color-neutral-0);
+
+  /* Colors: semantic */
+  --color-surface: var(--surface-page);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-surface-inverse: var(--surface-inverse);
+  --color-content: var(--text-primary);
+  --color-content-muted: var(--text-secondary);
+  --color-content-inverse: var(--text-inverse);
+  --color-cta: var(--action-primary);
+  --color-cta-hover: var(--action-primary-hover);
+  --color-cta-contrast: var(--action-primary-contrast);
+  --color-highlight: var(--action-highlight);
+  --color-highlight-contrast: var(--action-highlight-contrast);
+  --color-sale: var(--state-sale);
+  --color-danger: var(--state-error);
+  --color-success: var(--state-success);
+
+  /* Typography */
+  --font-display: var(--font-display);
+  --font-headline: var(--font-headline);
+  --font-action: var(--font-action);
+  --font-body: var(--font-body);
+  --font-condensed: var(--font-condensed);
+  --font-mono: var(--font-mono);
+
+  --text-2xs: var(--font-size-2xs);
+  --text-xs: var(--font-size-xs);
+  --text-sm: var(--font-size-sm);
+  --text-base: var(--font-size-base);
+  --text-md: var(--font-size-md);
+  --text-lg: var(--font-size-lg);
+  --text-xl: var(--font-size-xl);
+  --text-2xl: var(--font-size-2xl);
+  --text-3xl: var(--font-size-3xl);
+  --text-4xl: var(--font-size-4xl);
+  --text-5xl: var(--font-size-5xl);
+  --text-6xl: var(--font-size-6xl);
+
+  --leading-tight: var(--line-height-tight);
+  --leading-heading: var(--line-height-heading);
+  --leading-snug: var(--line-height-snug);
+  --leading-body: var(--line-height-body);
+
+  --tracking-tight: var(--tracking-tight);
+  --tracking-wide: var(--tracking-wide);
+  --tracking-facet: var(--tracking-facet);
+
+  /* Spacing: Tailwind 4 derives p-*, gap-*, m-* from --spacing */
+  --spacing: 4px;
+  --spacing-gutter: var(--space-gutter);
+
+  /* Radii */
+  --radius-sharp: var(--radius-none);
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+  --radius-pill: var(--radius-pill);
+
+  /* Shadows */
+  --shadow-card: var(--shadow-card);
+  --shadow-raised: var(--shadow-raised);
+  --shadow-focus: var(--shadow-focus);
+
+  /* Easings */
+  --ease-flow: var(--ease-flow);
+  --ease-standard: var(--ease-standard);
+  --ease-sharp: var(--ease-sharp);
+
+  /* Breakpoints observed in Giant's production CSS */
+  --breakpoint-xs: var(--breakpoint-xs);
+  --breakpoint-sm: var(--breakpoint-sm);
+  --breakpoint-md: var(--breakpoint-md);
+  --breakpoint-lg: var(--breakpoint-lg);
+  --breakpoint-xl: var(--breakpoint-xl);
+  --breakpoint-2xl: var(--breakpoint-2xl);
+
+  /* Containers */
+  --container-sm: var(--size-container-sm);
+  --container-md: var(--size-container-md);
+  --container-lg: var(--size-container-lg);
+  --container-xl: var(--size-container-xl);
+}
+
+/* Shared utilities used by the storefront shell. */
+@utility container-shell {
+  width: 100%;
+  max-width: var(--size-container-xl);
+  margin-inline: auto;
+  padding-inline: var(--space-gutter);
+}
+
+@utility eyebrow {
+  font-family: var(--font-action);
+  font-size: var(--font-size-2xs);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--tracking-facet);
+  text-transform: uppercase;
+}
+
+@utility display-caps {
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-heavy);
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--tracking-tight);
+  text-transform: uppercase;
+}
+
+@utility tensio-flow-bg {
+  background: var(--gradient-tensio-flow);
+}
+
+@keyframes flow-in {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}

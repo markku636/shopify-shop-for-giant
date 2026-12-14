@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#06038d">
+<title>Custom Build · Giant Ride Unleashed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Overpass:wght@400;600;700;800&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="topbar">Custom build · 你的車，你的規則</div>
+<header class="site-header">
+  <div class="shell nav">
+    <a class="logo" href="./index.html">giant<span>.</span></a>
+    <nav class="nav-links" id="nav-links">
+      <a href="./index.html#bikes">Bikes</a>
+      <a href="./index.html#categories">Categories</a>
+      <a href="./customize.html" class="is-active">Custom Build</a>
+      <a href="./index.html#support">Stores</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="cart-btn" aria-label="Cart" title="Cart">🛒<span class="cart-count" id="cart-count">0</span></button>
+      <button class="icon-btn nav-toggle" id="nav-toggle" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main class="shell">
+  <div class="section-head" style="margin-top:var(--space-12)">
+    <div>
+      <p class="eyebrow">Custom build / 客製化自行車</p>
+      <h2>Build it your way</h2>
+      <p class="muted small" style="margin-top:var(--space-3)">六個步驟、即時相容性檢查與報價。簡單互動由 hy4-flash 處理，組車資料對應 PostgreSQL <code>custom_build</code>。</p>
+    </div>
+    <a class="btn btn-outline" href="../design-tokens/showcase.html">View design tokens</a>
+  </div>
+
+  <div class="config-layout">
+    <div class="config-preview">
+      <div class="preview-stage"><img id="preview-img" src="" alt="Custom bike preview"></div>
+      <div class="preview-bar">
+        <div>
+          <div class="name" id="build-name">Your build</div>
+          <div class="code" id="build-code">GB-XX-XX-XX-XX-XX</div>
+        </div>
+        <span class="status-pill" id="build-status">Draft</span>
+      </div>
+      <div style="padding:0 var(--space-5) var(--space-5)">
+        <div class="summary-line"><span>Estimated weight</span><b id="preview-weight">—</b></div>
+        <div class="summary-line" style="border:0"><span>Model</span><b>hy4-flash</b></div>
+      </div>
+    </div>
+
+    <div class="config-panel">
+      <div id="option-groups"></div>
+
+      <div class="summary">
+        <h3>Build summary</h3>
+        <div id="summary-lines"></div>
+        <div class="summary-total">
+          <span class="eyebrow" style="margin:0">Total</span>
+          <span class="price" id="summary-total">$0</span>
+        </div>
+        <div class="summary-actions">
+          <button class="btn btn-outline" id="save-build">Save build</button>
+          <button class="btn btn-primary" id="add-build">Add to cart</button>
+        </div>
+        <p class="hint" id="validation-hint">選完必要項目後即可儲存組車。價格與重量皆為參考值。</p>
+      </div>
+
+      <div class="assistant">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-3)">
+          <h4>Ride-match assistant</h4>
+          <span class="badge" id="assistant-source">hy4-flash / local</span>
+        </div>
+        <div class="row">
+          <input id="height-input" type="number" min="140" max="210" placeholder="身高 cm（選填）" aria-label="Height in cm">
+          <button class="btn btn-outline" id="size-btn" style="flex:none">Suggest size</button>
+        </div>
+        <div class="row">
+          <input id="question-input" placeholder="問問尺寸、重量或價格…" aria-label="Ask about your build">
+          <button class="btn btn-primary" id="ask-btn" style="flex:none">Ask</button>
+        </div>
+        <div class="answer" id="assistant-answer">選好零件後，我可以依據你的身高建議車架尺寸，並回答重量與價格問題。</div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="shell footer-bottom" style="border:0;margin:0;padding-top:var(--space-8)">
+    <span>Prototype · 車款圖片 © Giant Bicycles，僅供規劃參考</span>
+    <span>Design tokens v0.1.0 · PostgreSQL catalog · hy4-flash</span>
+  </div>
+</footer>
+
+<script src="./catalog.js"></script>
+<script src="./hy4-flash.js"></script>
+<script src="./configurator.js"></script>
+</body>
+</html>

@@ -1,0 +1,304 @@
+/* ==========================================================================
+   Giant Storefront Design Tokens — CSS custom properties
+   Generated surface of design-tokens/tokens.json (DTCG source of truth).
+   Naming: --{category}-{group}-{name}. Components MUST consume semantic
+   aliases (--surface-*, --text-*, --action-*, ...), never primitives.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* ---- Color primitives: brand ------------------------------------------ */
+  --color-brand-giant-blue: #06038d;
+  --color-brand-giant-blue-hover: #2421b3;
+  --color-brand-electric-blue: #0050fc;
+  --color-brand-aqua: #00a3e1;
+  --color-brand-sky: #5bbad5;
+  --color-brand-footer-navy: #0c2340;
+
+  /* ---- Color primitives: Tensio ----------------------------------------- */
+  --color-tensio-lime: #e1ff4b;
+  --gradient-tensio-flow: linear-gradient(90deg, #06038d 25%, #00a3e1 100%);
+
+  /* ---- Color primitives: sibling brands --------------------------------- */
+  --color-sibling-liv-purple: #570054;
+  --color-sibling-liv-purple-hover: #691f66;
+  --color-sibling-momentum-red: #e31837;
+
+  /* ---- Color primitives: neutral ramp ----------------------------------- */
+  --color-neutral-0: #ffffff;
+  --color-neutral-50: #fafafa;
+  --color-neutral-100: #f5f5f5;
+  --color-neutral-150: #f2f2f5;
+  --color-neutral-200: #dedee0;
+  --color-neutral-300: #bcbcbc;
+  --color-neutral-400: #cccccc;
+  --color-neutral-500: #aaaaaa;
+  --color-neutral-600: #767676;
+  --color-neutral-700: #58626e;
+  --color-neutral-800: #333333;
+  --color-neutral-850: #202020;
+  --color-neutral-900: #181616;
+  --color-neutral-950: #111111;
+  --color-neutral-1000: #000000;
+
+  /* ---- Color primitives: feedback --------------------------------------- */
+  --color-feedback-sale: #e31837;
+  --color-feedback-alert: #c83317;
+  --color-feedback-alert-on-dark: #ec6046;
+  --color-feedback-success: #048913;
+  --color-feedback-focus: #0050fc;
+
+  /* ---- Category hero gradients ------------------------------------------ */
+  --gradient-category-road: linear-gradient(135deg, #737476 0%, #23262b 100%);
+  --gradient-category-mountain: linear-gradient(135deg, #676057 0%, #271f15 100%);
+  --gradient-category-cross-gravel: linear-gradient(135deg, #7e726b 0%, #463e3a 100%);
+  --gradient-category-city-fitness: linear-gradient(135deg, #747677 0%, #4d5051 100%);
+  --gradient-category-kids: linear-gradient(135deg, #929390 0%, #2d3222 100%);
+  --gradient-category-e-bikes: linear-gradient(135deg, #737373 0%, #3e3e3e 100%);
+
+  /* ---- Semantic aliases ------------------------------------------------- */
+  --surface-page: var(--color-neutral-0);
+  --surface-subtle: var(--color-neutral-100);
+  --surface-muted: var(--color-neutral-150);
+  --surface-inverse: var(--color-neutral-900);
+  --surface-brand: var(--color-brand-giant-blue);
+  --surface-accent: var(--color-brand-electric-blue);
+
+  --text-primary: var(--color-neutral-1000);
+  --text-secondary: var(--color-neutral-700);
+  --text-inverse: var(--color-neutral-0);
+  --text-brand: var(--color-brand-giant-blue);
+  --text-on-lime: var(--color-neutral-850);
+
+  --border-default: var(--color-neutral-200);
+  --border-strong: var(--color-neutral-400);
+  --border-focus: var(--color-feedback-focus);
+
+  --action-primary: var(--color-brand-giant-blue);
+  --action-primary-hover: var(--color-brand-giant-blue-hover);
+  --action-primary-contrast: var(--color-neutral-0);
+  --action-secondary: var(--color-neutral-0);
+  --action-secondary-contrast: var(--color-brand-giant-blue);
+  --action-highlight: var(--color-tensio-lime);
+  --action-highlight-contrast: var(--color-neutral-850);
+  --action-disabled: var(--color-neutral-300);
+
+  --state-sale: var(--color-feedback-sale);
+  --state-error: var(--color-feedback-alert);
+  --state-success: var(--color-feedback-success);
+  --state-focus-ring: var(--color-feedback-focus);
+
+  /* ---- Typography ------------------------------------------------------- */
+  --font-display: "Overpass Recut", "Overpass", Arial, Helvetica, sans-serif;
+  --font-headline: "Overpass", Arial, Helvetica, sans-serif;
+  --font-action: "Overpass", Arial, Helvetica, sans-serif;
+  --font-body: Manrope, "Open Sans", Arial, Helvetica, sans-serif;
+  --font-condensed: "Roboto Condensed", "Microsoft JhengHei", Arial, Helvetica, sans-serif;
+  --font-mono: "Ingram Mono", "Courier New", Courier, monospace;
+
+  --font-weight-regular: 400;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-heavy: 800;
+
+  --font-size-2xs: 10px;
+  --font-size-xs: 12px;
+  --font-size-sm: 14px;
+  --font-size-base: 16px;
+  --font-size-md: 18px;
+  --font-size-lg: 20px;
+  --font-size-xl: 24px;
+  --font-size-2xl: 30px;
+  --font-size-3xl: 36px;
+  --font-size-4xl: 48px;
+  --font-size-5xl: 64px;
+  --font-size-6xl: 80px;
+
+  --line-height-tight: 1.05;
+  --line-height-heading: 1.15;
+  --line-height-snug: 1.35;
+  --line-height-body: 1.6;
+
+  --tracking-tight: -0.03em;
+  --tracking-normal: 0em;
+  --tracking-wide: 0.05em;
+  --tracking-facet: 0.1em;
+
+  /* ---- Spacing / sizing ------------------------------------------------- */
+  --space-0: 0px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-32: 128px;
+  --space-gutter: 15px;
+
+  --size-container-sm: 750px;
+  --size-container-md: 970px;
+  --size-container-lg: 1170px;
+  --size-container-xl: 1440px;
+
+  --size-control-xs: 24px;
+  --size-control-sm: 36px;
+  --size-control-md: 44px;
+  --size-control-lg: 50px;
+  --size-control-xl: 56px;
+
+  --breakpoint-xs: 400px;
+  --breakpoint-sm: 560px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 992px;
+  --breakpoint-xl: 1200px;
+  --breakpoint-2xl: 1440px;
+
+  /* ---- Radius / border / shadow ---------------------------------------- */
+  --radius-none: 0px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  --radius-xl: 16px;
+  --radius-pill: 999px;
+  --radius-circle: 50%;
+
+  --border-width-hairline: 1px;
+  --border-width-focus: 2px;
+  --border-width-accent: 3px;
+
+  --shadow-none: none;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.08);
+  --shadow-raised: 0 12px 32px rgba(6, 3, 141, 0.12);
+  --shadow-focus: 0 0 0 2px #0050fc;
+
+  /* ---- Motion ----------------------------------------------------------- */
+  --duration-instant: 120ms;
+  --duration-fast: 200ms;
+  --duration-base: 320ms;
+  --duration-flow: 600ms;
+  --duration-cinematic: 900ms;
+
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-flow: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-sharp: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ---- Layers ----------------------------------------------------------- */
+  --layer-base: 0;
+  --layer-sticky: 100;
+  --layer-nav: 200;
+  --layer-drawer: 300;
+  --layer-modal: 400;
+  --layer-toast: 500;
+
+  /* ---- Custom-bike domain tokens ---------------------------------------- */
+  --swatch-carbon: #23262b;
+  --swatch-carbon-smoke: #4d5051;
+  --swatch-glacier-teal: #2a8a96;
+  --swatch-blue-dragonfly: #1b3f9c;
+  --swatch-mariana-blue: #0d4f8b;
+  --swatch-supernova-grey: #8c8f93;
+  --swatch-cyber-lime: #c7f03a;
+  --swatch-superspeed-teal: #15b4a8;
+  --swatch-ocean-twilight: #2b3a67;
+  --swatch-dusty-blue: #7b91a8;
+  --swatch-pearl-white: #f2f2f0;
+  --swatch-chameleon-noir: #181616;
+
+  --status-draft: var(--color-neutral-700);
+  --status-valid: var(--color-feedback-success);
+  --status-invalid: var(--color-feedback-alert);
+  --status-saved: var(--color-brand-electric-blue);
+}
+
+/* Context surfaces: Giant's production CSS defines five --context-* groups.
+   Applying one of these classes to a section re-maps the semantic aliases so
+   components inherit correct contrast without extra variants. */
+.context-primary {
+  --surface-page: #ffffff;
+  --text-primary: #000000;
+  --text-secondary: #58626e;
+  --action-primary: #06038d;
+  --action-primary-hover: #0050fc;
+  --action-primary-contrast: #ffffff;
+  --state-error: #c83317;
+}
+
+.context-secondary {
+  --surface-page: #181616;
+  --text-primary: #ffffff;
+  --text-secondary: #bcbcbc;
+  --action-primary: #ffffff;
+  --action-primary-hover: #0050fc;
+  --action-primary-contrast: #06038d;
+  --state-error: #ec6046;
+}
+
+.context-tertiary {
+  --surface-page: #0050fc;
+  --text-primary: #ffffff;
+  --text-secondary: #ffffff;
+  --action-primary: #ffffff;
+  --action-primary-hover: #06038d;
+  --action-primary-contrast: #06038d;
+}
+
+.context-quaternary {
+  --surface-page: #06038d;
+  --text-primary: #ffffff;
+  --text-secondary: #bcbcbc;
+  --action-primary: #ffffff;
+  --action-primary-hover: #0050fc;
+  --action-primary-contrast: #06038d;
+}
+
+.context-quinary {
+  --surface-page: #f2f2f5;
+  --text-primary: #000000;
+  --text-secondary: #58626e;
+  --action-primary: #06038d;
+  --action-primary-hover: #0050fc;
+  --action-primary-contrast: #ffffff;
+  --state-error: #c83317;
+}
+
+/* Minimal base reset that consumes the tokens above. */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { font-size: var(--font-size-base); }
+
+body {
+  margin: 0;
+  background: var(--surface-page);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+:where(a) { color: var(--text-brand); }
+
+:where(button, a, input, select, textarea):focus-visible {
+  outline: var(--border-width-focus) solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

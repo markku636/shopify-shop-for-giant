@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giant Storefront · Design Tokens</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Overpass:wght@400;600;700;800&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./tokens.css">
+<style>
+  .page { max-width: var(--size-container-xl); margin-inline: auto; padding: var(--space-12) var(--space-gutter) var(--space-32); }
+  .masthead { border-bottom: var(--border-width-hairline) solid var(--border-default); padding-bottom: var(--space-8); margin-bottom: var(--space-12); }
+  .kicker { font: var(--font-weight-bold) var(--font-size-2xs)/1 var(--font-action); letter-spacing: var(--tracking-facet); text-transform: uppercase; color: var(--text-brand); margin: 0 0 var(--space-3); }
+  h1 { font-family: var(--font-display); font-size: clamp(40px, 6vw, var(--font-size-6xl)); font-weight: var(--font-weight-heavy); line-height: var(--line-height-tight); letter-spacing: var(--tracking-tight); text-transform: uppercase; margin: 0 0 var(--space-3); }
+  .lede { color: var(--text-secondary); max-width: 720px; margin: 0; }
+  .meta { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-6); }
+  .chip { font: var(--font-weight-bold) var(--font-size-2xs)/1 var(--font-action); letter-spacing: var(--tracking-facet); text-transform: uppercase; padding: var(--space-2) var(--space-3); border: var(--border-width-hairline) solid var(--border-default); border-radius: var(--radius-pill); color: var(--text-secondary); }
+  section { margin-top: var(--space-20); }
+  h2 { font-family: var(--font-headline); font-size: var(--font-size-2xl); font-weight: var(--font-weight-heavy); letter-spacing: var(--tracking-tight); margin: 0 0 var(--space-2); }
+  .sub { color: var(--text-secondary); font-size: var(--font-size-sm); margin: 0 0 var(--space-8); }
+  .grid { display: grid; gap: var(--space-4); }
+  .g-swatches { grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); }
+  .swatch { border: var(--border-width-hairline) solid var(--border-default); border-radius: var(--radius-md); overflow: hidden; background: var(--surface-page); }
+  .swatch .fill { height: 92px; }
+  .swatch .info { padding: var(--space-3); font-family: var(--font-mono); font-size: var(--font-size-xs); line-height: var(--line-height-snug); }
+  .swatch .info b { display: block; font-family: var(--font-action); font-size: var(--font-size-sm); font-weight: var(--font-weight-bold); color: var(--text-primary); }
+  .swatch .info span { color: var(--text-secondary); }
+  .ramp { display: flex; border-radius: var(--radius-md); overflow: hidden; border: var(--border-width-hairline) solid var(--border-default); }
+  .ramp div { flex: 1; height: 72px; display: grid; place-items: end center; padding-bottom: var(--space-2); font: var(--font-weight-bold) var(--font-size-2xs)/1 var(--font-mono); }
+  .table { width: 100%; border-collapse: collapse; font-size: var(--font-size-sm); }
+  .table th, .table td { text-align: left; padding: var(--space-3) var(--space-4); border-bottom: var(--border-width-hairline) solid var(--border-default); }
+  .table th { font: var(--font-weight-bold) var(--font-size-2xs)/1 var(--font-action); letter-spacing: var(--tracking-facet); text-transform: uppercase; color: var(--text-secondary); }
+  .table code { font-family: var(--font-mono); font-size: var(--font-size-xs); color: var(--text-brand); }
+  .type-row { display: flex; align-items: baseline; gap: var(--space-6); padding: var(--space-4) 0; border-bottom: var(--border-width-hairline) solid var(--border-default); }
+  .type-row .tag { width: 130px; flex: none; font: var(--font-weight-bold) var(--font-size-2xs)/1 var(--font-mono); color: var(--text-secondary); }
+  .type-row .sample { font-family: var(--font-display); font-weight: var(--font-weight-heavy); letter-spacing: var(--tracking-tight); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bars { display: grid; gap: var(--space-2); }
+  .bar { display: flex; align-items: center; gap: var(--space-4); font: var(--font-weight-bold) var(--font-size-2xs)/1 var(--font-mono); color: var(--text-secondary); }
+  .bar i { display: block; height: 12px; background: var(--gradient-tensio-flow); border-radius: var(--radius-sm); }
+  .boxes { display: flex; flex-wrap: wrap; gap: var(--space-6); align-items: end; }
+  .box { width: 96px; height: 96px; background: var(--surface-muted); display: grid; place-items: center; font: var(--font-weight-bold) var(--font-size-2xs)/1 var(--font-mono); color: var(--text-secondary); }
+  .contexts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-4); }
+  .ctx { padding: var(--space-6); border-radius: var(--radius-md); }
+  .ctx b { display: block; font-family: var(--font-display); font-size: var(--font-size-xl); font-weight: var(--font-weight-heavy); text-transform: uppercase; letter-spacing: var(--tracking-tight); }
+  .ctx small { font: var(--font-weight-bold) var(--font-size-2xs)/1 var(--font-mono); opacity: .8; }
+  .ctx button { margin-top: var(--space-4); font: var(--font-weight-bold) var(--font-size-xs)/1 var(--font-action); letter-spacing: var(--tracking-wide); text-transform: uppercase; padding: var(--space-3) var(--space-4); border: 0; border-radius: var(--radius-none); cursor: pointer; }
+  .demo { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; padding: var(--space-8); border: var(--border-width-hairline) solid var(--border-default); border-radius: var(--radius-md); background: var(--surface-subtle); }
+  .btn { font: var(--font-weight-bold) var(--font-size-sm)/1 var(--font-action); letter-spacing: var(--tracking-wide); text-transform: uppercase; min-height: var(--size-control-md); padding-inline: var(--space-6); border-radius: var(--radius-none); cursor: pointer; transition: background var(--duration-fast) var(--ease-standard); }
+  .btn-primary { background: var(--action-primary); color: var(--action-primary-contrast); border: var(--border-width-hairline) solid var(--action-primary); }
+  .btn-primary:hover { background: var(--action-primary-hover); border-color: var(--action-primary-hover); }
+  .btn-secondary { background: var(--action-secondary); color: var(--action-secondary-contrast); border: var(--border-width-hairline) solid var(--action-primary); }
+  .btn-highlight { background: var(--action-highlight); color: var(--action-highlight-contrast); border: var(--border-width-hairline) solid var(--action-highlight); }
+  .btn-flow { background: var(--gradient-tensio-flow); color: var(--color-neutral-0); border: 0; }
+  .facet { display: inline-block; height: var(--size-control-xs); line-height: var(--size-control-xs); padding: 0 var(--space-3); background: var(--action-primary); color: var(--color-neutral-0); text-transform: uppercase; font: var(--font-weight-bold) var(--font-size-2xs)/24px var(--font-action); letter-spacing: var(--tracking-facet); }
+  .facet-sale { background: var(--state-sale); }
+  .card { width: 260px; border: var(--border-width-hairline) solid var(--border-default); border-radius: var(--radius-md); background: var(--surface-page); overflow: hidden; box-shadow: var(--shadow-card); }
+  .card .thumb { height: 168px; background: var(--surface-subtle); display: grid; place-items: center; }
+  .card .thumb img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .card .body { padding: var(--space-4); }
+  .card h3 { margin: var(--space-2) 0; font: var(--font-weight-heavy) var(--font-size-lg)/var(--line-height-heading) var(--font-headline); }
+  .card .price { font: var(--font-weight-heavy) var(--font-size-xl)/1 var(--font-display); color: var(--text-brand); }
+  footer { margin-top: var(--space-24); padding-top: var(--space-6); border-top: var(--border-width-hairline) solid var(--border-default); font-size: var(--font-size-xs); color: var(--text-secondary); }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="masthead">
+    <p class="kicker">Ride Unleashed · Tensio Design Language</p>
+    <h1>Giant Storefront<br>Design Tokens</h1>
+    <p class="lede">A three-layer token system derived from Giant's production CSS (<code>--context-*</code>, Overpass font stack, theme-color), the Tensio design language, and vercel/shop's Tailwind CSS 4 <code>@theme</code> conventions.</p>
+    <div class="meta">
+      <span class="chip">v0.1.0</span><span class="chip">DTCG JSON</span><span class="chip">CSS Variables</span><span class="chip">Tailwind 4 @theme</span><span class="chip">5 Contexts</span>
+    </div>
+  </header>
+
+  <section>
+    <h2>01 · Brand palette</h2>
+    <p class="sub">Observed in <code>app.79c8a8fcc760b5e4.css</code> and the live <code>&lt;meta name="theme-color"&gt;</code>. Giant blue and electric blue are different roles: primary CTA vs accent/focus.</p>
+    <div class="grid g-swatches">
+      <div class="swatch"><div class="fill" style="background:var(--color-brand-giant-blue)"></div><div class="info"><b>Giant Blue</b><span>#06038d · --color-brand-giant-blue</span></div></div>
+      <div class="swatch"><div class="fill" style="background:var(--color-brand-giant-blue-hover)"></div><div class="info"><b>Blue Hover</b><span>#2421b3 · hover / active</span></div></div>
+      <div class="swatch"><div class="fill" style="background:var(--color-brand-electric-blue)"></div><div class="info"><b>Electric Blue</b><span>#0050fc · accent / focus</span></div></div>
+      <div class="swatch"><div class="fill" style="background:var(--color-brand-aqua)"></div><div class="info"><b>Aqua</b><span>#00a3e1 · gradient end</span></div></div>
+      <div class="swatch"><div class="fill" style="background:var(--color-brand-sky)"></div><div class="info"><b>Sky</b><span>#5bbad5 · mask icon</span></div></div>
+      <div class="swatch"><div class="fill" style="background:var(--color-brand-footer-navy)"></div><div class="info"><b>Footer Navy</b><span>#0c2340 · footer</span></div></div>
+      <div class="swatch"><div class="fill" style="background:var(--color-tensio-lime)"></div><div class="info"><b>Tensio Lime</b><span>#e1ff4b · highlight CTA</span></div></div>
+      <div class="swatch"><div class="fill" style="background:var(--gradient-tensio-flow)"></div><div class="info"><b>Tensio Flow</b><span>linear-gradient · motion</span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>02 · Neutral ramp</h2>
+    <p class="sub">Grayscale values taken from Giant's CSS, ordered light to dark. <code>#f2f2f5</code> = <code>--context-tintVariant</code>, <code>#dedee0</code> = <code>--context-tint</code>, <code>#58626e</code> = <code>--context-contrastVariant</code>.</p>
+    <div class="ramp">
+      <div style="background:var(--color-neutral-0);color:#000">0</div>
+      <div style="background:var(--color-neutral-50);color:#000">50</div>
+      <div style="background:var(--color-neutral-100);color:#000">100</div>
+      <div style="background:var(--color-neutral-150);color:#000">150</div>
+      <div style="background:var(--color-neutral-200);color:#000">200</div>
+      <div style="background:var(--color-neutral-300);color:#000">300</div>
+      <div style="background:var(--color-neutral-400);color:#000">400</div>
+      <div style="background:var(--color-neutral-500);color:#000">500</div>
+      <div style="background:var(--color-neutral-600);color:#fff">600</div>
+      <div style="background:var(--color-neutral-700);color:#fff">700</div>
+      <div style="background:var(--color-neutral-800);color:#fff">800</div>
+      <div style="background:var(--color-neutral-850);color:#fff">850</div>
+      <div style="background:var(--color-neutral-900);color:#fff">900</div>
+      <div style="background:var(--color-neutral-950);color:#fff">950</div>
+      <div style="background:var(--color-neutral-1000);color:#fff">1000</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>03 · Feedback &amp; category gradients</h2>
+    <p class="sub">Sale facets, alert/success states, and the six <code>--exploreCategory*-gradient*</code> hero backdrops.</p>
+    <div class="grid g-swatches">
+      <div class="swatch"><div class="fill" style="background:var(--color-feedback-sale)"></div><div class="info"><b>Sale</b><span>#e31837</span></div></div>
+      <div class="swatch"><div class="fill" style="background:var(--color-feedback-alert)"></div><div class="info"><b>Alert</b><span>#c83317 · --context-alert</span></div></div>
+      <div class="swatch"><div class="fill" style="background:var(--color-feedback-success)"></div><div class="info"><b>Success</b><span>#048913</span></div></div>
+      <div class="swatch"><div class="fill" style="background:var(--gradient-category-road)"></div><div class="info"><b>Road</b><span>#737476 → #23262b</span></div></div>
+      <div class="swatch"><div class="fill" style="background:var(--gradient-category-mountain)"></div><div class="info"><b>Mountain</b><span>#676057 → #271f15</span></div></div>
+      <div class="swatch"><div class="fill" style="background:var(--gradient-category-cross-gravel)"></div><div class="info"><b>Cross &amp; Gravel</b><span>#7e726b → #463e3a</span></div></div>
+      <div class="swatch"><div class="fill" style="background:var(--gradient-category-city-fitness)"></div><div class="info"><b>City &amp; Fitness</b><span>#747677 → #4d5051</span></div></div>
+      <div class="swatch"><div class="fill" style="background:var(--gradient-category-e-bikes)"></div><div class="info"><b>E-Bikes</b><span>#737373 → #3e3e3e</span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>04 · Typography</h2>
+    <p class="sub">Overpass / Overpass Recut for display and actions, Manrope for body. Weights <code>400 · 600 · 700 · 800</code> from Giant's <code>--fontWeight-*</code>.</p>
+    <div class="type-row"><span class="tag">6xl · 80px</span><span class="sample" style="font-size:var(--font-size-6xl)">RIDE UNLEASHED</span></div>
+    <div class="type-row"><span class="tag">5xl · 64px</span><span class="sample" style="font-size:var(--font-size-5xl)">TENSIO</span></div>
+    <div class="type-row"><span class="tag">4xl · 48px</span><span class="sample" style="font-size:var(--font-size-4xl)">PROPEL ADVANCED</span></div>
+    <div class="type-row"><span class="tag">3xl · 36px</span><span class="sample" style="font-size:var(--font-size-3xl)">Build Your Ride</span></div>
+    <div class="type-row"><span class="tag">base · 16px</span><span class="sample" style="font-family:var(--font-body);font-weight:var(--font-weight-regular);letter-spacing:normal">Engineered with purpose. Every tube shape made for performance.</span></div>
+    <div class="type-row"><span class="tag">mono · SKU</span><span class="sample" style="font-family:var(--font-mono);font-size:var(--font-size-sm);font-weight:var(--font-weight-regular);letter-spacing:normal">GB-PRP-ADV-27-XS-CARB</span></div>
+    <table class="table" style="margin-top:var(--space-8)">
+      <thead><tr><th>Token</th><th>Value</th><th>Role</th></tr></thead>
+      <tbody>
+        <tr><td><code>--font-display</code></td><td>Overpass Recut, Overpass, Arial…</td><td>Hero, display price</td></tr>
+        <tr><td><code>--font-action</code></td><td>Overpass, Arial…</td><td>Buttons, facets, eyebrows</td></tr>
+        <tr><td><code>--font-body</code></td><td>Manrope, Open Sans, Arial…</td><td>Body copy</td></tr>
+        <tr><td><code>--font-condensed</code></td><td>Roboto Condensed, Microsoft JhengHei…</td><td>Nav, spec tables, CJK</td></tr>
+        <tr><td><code>--tracking-facet</code></td><td>0.1em</td><td>Uppercase badges (from <code>span.facet</code>)</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>05 · Spacing, radius &amp; shadow</h2>
+    <p class="sub">4px base grid; sharp corners for actions per Tensio; brand-tinted raised shadow.</p>
+    <div class="bars">
+      <div class="bar"><span style="width:64px">4px</span><i style="width:4px"></i></div>
+      <div class="bar"><span style="width:64px">8px</span><i style="width:8px"></i></div>
+      <div class="bar"><span style="width:64px">16px</span><i style="width:16px"></i></div>
+      <div class="bar"><span style="width:64px">24px</span><i style="width:24px"></i></div>
+      <div class="bar"><span style="width:64px">40px</span><i style="width:40px"></i></div>
+      <div class="bar"><span style="width:64px">64px</span><i style="width:64px"></i></div>
+      <div class="bar"><span style="width:64px">96px</span><i style="width:96px"></i></div>
+      <div class="bar"><span style="width:64px">128px</span><i style="width:128px"></i></div>
+    </div>
+    <div class="boxes" style="margin-top:var(--space-8)">
+      <div class="box" style="border-radius:var(--radius-none)">0 · sharp</div>
+      <div class="box" style="border-radius:var(--radius-sm)">2px</div>
+      <div class="box" style="border-radius:var(--radius-md)">4px</div>
+      <div class="box" style="border-radius:var(--radius-lg)">8px</div>
+      <div class="box" style="border-radius:var(--radius-xl)">16px</div>
+      <div class="box" style="border-radius:var(--radius-pill);height:48px;width:160px">999px · pill</div>
+      <div class="box" style="border-radius:var(--radius-circle);background:var(--swatch-glacier-teal);color:#fff">50% · swatch</div>
+      <div class="box" style="border-radius:var(--radius-md);box-shadow:var(--shadow-card)">shadow-card</div>
+      <div class="box" style="border-radius:var(--radius-md);box-shadow:var(--shadow-raised)">shadow-raised</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>06 · Context surfaces</h2>
+    <p class="sub">Giant's five <code>--context-*</code> groups become CSS classes that re-map semantic aliases. Components need no dark-mode variants.</p>
+    <div class="contexts">
+      <div class="ctx context-primary" style="background:var(--surface-page);color:var(--text-primary);border:1px solid var(--border-default)"><small>.context-primary</small><b>Primary</b><button style="background:var(--action-primary);color:var(--action-primary-contrast)">Shop bikes</button></div>
+      <div class="ctx context-secondary" style="background:var(--surface-page);color:var(--text-primary)"><small>.context-secondary</small><b>Dark</b><button style="background:var(--action-primary);color:var(--action-primary-contrast)">Shop bikes</button></div>
+      <div class="ctx context-tertiary" style="background:var(--surface-page);color:var(--text-primary)"><small>.context-tertiary</small><b>Electric</b><button style="background:var(--action-primary);color:var(--action-primary-contrast)">Shop bikes</button></div>
+      <div class="ctx context-quaternary" style="background:var(--surface-page);color:var(--text-primary)"><small>.context-quaternary</small><b>Brand</b><button style="background:var(--action-primary);color:var(--action-primary-contrast)">Shop bikes</button></div>
+      <div class="ctx context-quinary" style="background:var(--surface-page);color:var(--text-primary);border:1px solid var(--border-default)"><small>.context-quinary</small><b>Tint</b><button style="background:var(--action-primary);color:var(--action-primary-contrast)">Shop bikes</button></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>07 · Components</h2>
+    <p class="sub">Buttons, facets and product card all consume semantic aliases only.</p>
+    <div class="demo">
+      <button class="btn btn-primary">Add to cart</button>
+      <button class="btn btn-secondary">Compare</button>
+      <button class="btn btn-highlight">Customize</button>
+      <button class="btn btn-flow">Ride Unleashed</button>
+      <span class="facet">New</span>
+      <span class="facet facet-sale">Sale</span>
+    </div>
+    <div style="margin-top:var(--space-8)">
+      <div class="card">
+        <div class="thumb"><img src="https://images2.giant-bicycles.com/b_white%2Cc_pad%2Cq_80%2Cw_400/gnfkbuoldekzx6mzwsvw/MY27PropelAdvanced1_ColorACarbon.jpg" alt="Giant Propel Advanced 1"></div>
+        <div class="body">
+          <span class="facet">MY27</span>
+          <h3>Propel Advanced 1</h3>
+          <div class="price">$3,500</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Tokens: <code>tokens.json</code> → <code>tokens.css</code> → <code>tailwind.theme.css</code> · Full documentation in <code>DESIGN_TOKENS.md</code>.
+    Brand values observed from giant-bicycles.com; product imagery © Giant Bicycles, used for reference only.
+  </footer>
+</div>
+</body>
+</html>

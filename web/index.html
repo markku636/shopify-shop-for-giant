@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#06038d">
+<title>Giant · Ride Unleashed — Custom Bike Storefront</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Overpass:wght@400;600;700;800&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="topbar">Free shipping on custom builds · Ride Unleashed</div>
+<header class="site-header">
+  <div class="shell nav">
+    <a class="logo" href="./index.html">giant<span>.</span></a>
+    <nav class="nav-links" id="nav-links">
+      <a href="#bikes" class="is-active">Bikes</a>
+      <a href="#categories">Categories</a>
+      <a href="./customize.html">Custom Build</a>
+      <a href="#support">Stores</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="search-btn" aria-label="Search" title="Search">⌕</button>
+      <button class="icon-btn" id="cart-btn" aria-label="Cart" title="Cart">🛒<span class="cart-count" id="cart-count">0</span></button>
+      <button class="icon-btn nav-toggle" id="nav-toggle" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="shell hero-inner">
+      <div>
+        <p class="eyebrow">Tensio Design Language · E / Don</p>
+        <h1>Ride<br>Unleashed</h1>
+        <p>從車架、尺寸到塗裝與變速，打造一台只屬於你的 Giant。以 Tensio 設計語言的流動線條為起點，讓每一次踩踏都向前。</p>
+        <div class="hero-actions">
+          <a class="btn btn-highlight btn-lg" href="./customize.html">Customize your bike</a>
+          <a class="btn btn-outline btn-lg" href="#bikes" style="color:var(--color-neutral-0);border-color:var(--color-neutral-0)">Explore bikes</a>
+        </div>
+        <div class="hero-meta"><span>01 / Flow</span><span>02 / Motion</span><span>03 / Pure</span></div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images2.giant-bicycles.com/b_white%2Cc_pad%2Cq_80%2Cw_400/gnfkbuoldekzx6mzwsvw/MY27PropelAdvanced1_ColorACarbon.jpg" alt="Giant Propel Advanced 1" id="hero-img">
+      </div>
+    </div>
+  </section>
+
+  <section class="section shell" id="categories">
+    <div class="section-head">
+      <div><p class="eyebrow">Find your terrain</p><h2>Choose a category</h2></div>
+      <p class="muted small">六大車系 · 靈感來自 Giant 官方探索分類漸層</p>
+    </div>
+    <div class="category-grid" id="category-grid"></div>
+  </section>
+
+  <section class="section shell" id="bikes" style="padding-top:0">
+    <div class="section-head">
+      <div><p class="eyebrow">The lineup</p><h2>Featured bikes</h2></div>
+      <p class="muted small">價格與車色取自 giant-bicycles.com/us 參考資料</p>
+    </div>
+    <div class="filters" id="filters"></div>
+    <div class="product-grid" id="product-grid"></div>
+  </section>
+
+  <section class="section shell" id="custom">
+    <div class="custom-banner context-secondary" style="background:var(--surface-page)">
+      <div>
+        <p class="eyebrow" style="color:var(--color-tensio-lime)">Custom build / 客製化自行車</p>
+        <h2>Build it<br>your way</h2>
+        <p class="muted">選擇車架平台、尺寸、塗裝、變速系統、輪組與配件，即時計算售價與成車重量，產生可儲存的專屬組車代碼。</p>
+        <a class="btn btn-highlight btn-lg" href="./customize.html" style="margin-top:var(--space-6)">Start configuring</a>
+      </div>
+      <div class="steps">
+        <span><b>01</b> Frame platform · 車架平台</span>
+        <span><b>02</b> Size &amp; colorway · 尺寸塗裝</span>
+        <span><b>03</b> Groupset &amp; wheels · 變速輪組</span>
+        <span><b>04</b> Compatibility check · 相容性檢查</span>
+        <span><b>05</b> Live price &amp; weight · 即時報價</span>
+        <span><b>06</b> Save build · 儲存至 PostgreSQL</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="support">
+  <div class="shell">
+    <div class="footer-grid">
+      <div>
+        <div class="logo" style="color:var(--color-neutral-0);margin-bottom:var(--space-4)">giant<span>.</span></div>
+        <p class="small" style="max-width:36ch">Ride Unleashed. 以 Tensio 設計語言與官方 Design Token 打造的電商平台原型。</p>
+      </div>
+      <div><h4>Bikes</h4><ul><li><a href="#bikes">Road</a></li><li><a href="#bikes">Mountain</a></li><li><a href="#bikes">Gravel</a></li><li><a href="#bikes">E-Bikes</a></li></ul></div>
+      <div><h4>Custom</h4><ul><li><a href="./customize.html">Bike configurator</a></li><li><a href="../design-tokens/showcase.html">Design tokens</a></li><li><a href="../design-tokens/DESIGN_TOKENS.md">Token docs</a></li></ul></div>
+      <div><h4>Support</h4><ul><li><a href="#support">Find a retailer</a></li><li><a href="#support">Bike registration</a></li><li><a href="#support">Warranty</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>Prototype for planning purposes. Product imagery © Giant Bicycles, used for reference only.</span>
+      <span>Tokens v0.1.0 · PG-backed catalog · hy4-flash simple features</span>
+    </div>
+  </div>
+</footer>
+
+<script src="./catalog.js"></script>
+<script src="./hy4-flash.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
