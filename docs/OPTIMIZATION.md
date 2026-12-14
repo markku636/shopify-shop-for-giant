@@ -48,10 +48,27 @@ Endpoints: `GET /api/health`, `/api/products`, `/api/configurator`, `/api/tokens
 - Hy4 flash endpoint without a key → `503` with a clear message; browser falls back to local logic
 - All local HTML/CSS/JS references resolve
 
+## PG round (11:42–11:46)
+
+Validated against a temporary `postgres:16-alpine` container on port 55432 (Docker available in this workspace):
+
+```
+docker run -d --name giant-pg-verify -e POSTGRES_PASSWORD=verify \
+  -e POSTGRES_DB=giant_shop -p 55432:5432 postgres:16-alpine
+docker exec -i giant-pg-verify psql -U postgres -d giant_shop -f - < db/schema.sql
+docker exec -i giant-pg-verify psql -U postgres -d giant_shop -f - < db/seed.sql
+```
+
+Schema + seed applied cleanly: 10 products, 6 groups, 31 options, 8 compatibility rules, 12 design tokens, 31 `catalog_configurator` rows.
+
+**Bug found and fixed:** `server/store.mjs` ordered the view by `sort_order`, but the view exposes `group_sort_order` / `option_sort_order`. PG mode returned `{"error":"column \"sort_order\" does not exist"}`. Added `o.sort_order AS option_sort_order` to the view and changed the query; a static consistency test now guards it.
+
+PG-backed API verified end-to-end: `/api/health` → `postgresql`; `/api/products`, `/api/configurator`, `/api/tokens` return PG data; a TCR build with Ultegra Di2 + CADEX 50 + 2 add-ons was written as `GB-TCR-M-BLUE-DRAGONFLY-ULTEGRA-DI2-CADEX-50` → `$5,960`, `7.18 kg`, with 6 `custom_build_item` rows; an incompatible Dura-Ace/Revolt payload was rejected with `422`. Headless Chrome against the PG server shows `option source: postgresql`, 6 groups and 8 swatches.
+
 ## Still unverified / next
 
-1. PG DDL execution against a live instance (`npm run db:init`) — no local PG in this workspace.
-2. Real Hy4 flash call with `HY4_FLASH_API_KEY`.
-3. Browser-rendered layout / interaction in a headless browser.
-4. Production migration: Next.js 16 Route Handlers, cache tags, zod argument parsing, answer-engine surface (see `docs/ARCHITECTURE.md`).
-5. Checkout/payment, customer accounts, inventory, i18n catalogs.
+1. Real Hy4 flash call with `HY4_FLASH_API_KEY` (no key in this environment).
+2. Checkout/payment, customer accounts, inventory, i18n catalogs.
+3. Production migration: Next.js 16 Route Handlers, cache tags, zod argument parsing, answer-engine surface (see `docs/ARCHITECTURE.md`).
+4. Browser interaction automation beyond DOM/render checks (search overlay, cart drawer clicks).
+5. Keep the hourly automation (to 20:00) focused on the above; stop the temporary PG container when done.

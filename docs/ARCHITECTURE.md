@@ -94,6 +94,6 @@ Currency comes from the locale/shop config and PG `product.currency`, never from
 
 ## 7. Verification status
 
-Verified in this prototype: JS syntax (`npm run check`), `tokens.json` parses, all local HTML/CSS asset references resolve, token values cross-checked against Giant's production CSS.
+Verified in this prototype: JS syntax (`npm run check`), 11 `node:test` cases (`npm test`), `tokens.json` parses, all local HTML/CSS asset references resolve, token values cross-checked against Giant's production CSS, headless-Chrome DOM/render checks, and PostgreSQL schema + seed applied to `postgres:16-alpine` with the API writing a custom build through the PG backend.
 
-Not yet verified: PostgreSQL DDL execution (no local PG instance in this workspace), a live Hy4 flash API call (no key configured), and browser-rendered layout. These are the first checks to run when the production scaffold exists.
+Not yet verified: a live Hy4 flash API call (no key configured), payment/checkout, and the production Next.js 16 migration. See `docs/OPTIMIZATION.md` for the exact verification commands and the remaining list.

@@ -120,6 +120,14 @@ test('token JSON primitives are present in tokens.css', async () => {
   assert.ok(css.includes('--ease-flow'));
 });
 
+test('configurator view and store query agree on the sort column', () => {
+  const schema = fs.readFileSync(path.join(ROOT, 'db/schema.sql'), 'utf8');
+  const store = fs.readFileSync(path.join(ROOT, 'server/store.mjs'), 'utf8');
+  assert.match(schema, /o\.sort_order\s+AS option_sort_order/);
+  assert.match(store, /order by group_sort_order, option_sort_order/);
+  assert.doesNotMatch(store, /catalog_configurator order by group_sort_order, sort_order/);
+});
+
 test('catalog-store normalization keeps add-ons multi-select', async () => {
   const { normalizeGroups, CATALOG } = await import('../server/catalog-store.mjs');
   const groups = normalizeGroups(CATALOG.groups);

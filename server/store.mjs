@@ -39,7 +39,7 @@ export async function getConfigurator() {
   const pool = await getPool();
   let groups = FALLBACK.groups;
   if (pool) {
-    const { rows } = await pool.query('select * from catalog_configurator order by group_sort_order, sort_order');
+    const { rows } = await pool.query('select * from catalog_configurator order by group_sort_order, option_sort_order');
     const byCode = new Map();
     rows.forEach(r => {
       if (!byCode.has(r.group_code)) byCode.set(r.group_code, {

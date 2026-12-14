@@ -108,6 +108,7 @@ SELECT
   g.label                                 AS group_label,
   g.label_zh                              AS group_label_zh,
   g.sort_order                            AS group_sort_order,
+  o.sort_order                            AS option_sort_order,
   g.is_required,
   g.max_selections,
   o.code                                  AS option_code,
