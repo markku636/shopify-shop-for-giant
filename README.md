@@ -10,11 +10,22 @@ Giant 客製化自行車電商平台規劃原型。以 [vercel/shop](https://git
 npm run dev          # http://localhost:3000/
 ```
 
-零依賴、免安裝（只需要 Node.js ≥ 20）。直接開 `design-tokens/showcase.html` 也可以看完整 token 展示頁。
+零依賴、免安裝（只需要 Node.js ≥ 20）。`npm run dev` 同時提供靜態站台與 `/api/*`；直接開 `design-tokens/showcase.html` 也可以看完整 token 展示頁。
 
 ```bash
-npm run check        # 檢查 JS 語法與 tokens.json
+npm run check        # 檢查所有 JS 語法與 tokens.json
+npm test             # 10 個 node:test 案例（定價、相容性、token 一致性）
 ```
+
+接上 PostgreSQL（選配）：
+
+```bash
+cp .env.example .env.local   # 填入 DATABASE_URL / HY4_FLASH_API_KEY
+npm install                  # 安裝選配的 pg driver
+npm run db:init              # 套用 schema.sql + seed.sql
+```
+
+`DATABASE_URL` 未設定時 API 自動走 JSON catalog + in-memory builds，功能不中斷。
 
 其他入口：
 
@@ -61,7 +72,23 @@ design-tokens/tokens.json        DTCG 來源（含 $description 出處）
 5. 輪組（SLR 2 / SLR 1 / CADEX 50 / XCR 30）
 6. 加購配件（水壺架、碼表、燈組、踏板）
 
-即時運算總價與預估成車重量、相容性封鎖（如 Cyber Lime 僅限 Revolt、Dura-Ace 僅限公路車架）、專屬組車代碼（`GB-…`）、儲存組車與加入購物車。對應 PostgreSQL 的 `customization_group / customization_option / option_compatibility / custom_build`。
+即時運算總價與預估成車重量、相容性封鎖（如 Cyber Lime 僅限 Revolt、Dura-Ace 僅限公路車架）、專屬組車代碼（`GB-…`）、儲存組車（含載入／`?build=` 分享網址）與加入購物車抽屜。對應 PostgreSQL 的 `customization_group / customization_option / option_compatibility / custom_build`。
+
+搜尋改為可鍵盤操作的浮層（`Esc`/`↑↓`/`Enter`），取代原本的 `window.prompt`；所有選項與色票具備 `aria-pressed`／`aria-label`。
+
+## API（v0.2.0）
+
+`server/api.mjs` 為同源零框架 API，`web/api-client.js` 有完整的離線 fallback：
+
+| Endpoint | 說明 |
+| --- | --- |
+| `GET /api/health` | 資料來源（`postgresql` / `json-fallback`）與模型 |
+| `GET /api/products` · `/api/configurator` · `/api/tokens` | 車款、選項群組（含相容 allow-list）、design token |
+| `GET/POST /api/builds` | 組車列表／儲存；**伺服器端重新驗證相容性**後寫入 PG |
+| `POST /api/cart/summary` | 由後端計算購物車總額 |
+| `POST /api/hy4-flash` | 同源 proxy，金鑰只在伺服器端 |
+
+`web/logic.js` 是瀏覽器與 API 共用的規則模組（定價、相容性、鎖定、組車代碼），避免前後端規則漂移。
 
 ## PostgreSQL
 
@@ -96,10 +123,12 @@ HY4_FLASH_API_KEY=sk-... npm run hy4-flash-proxy
 
 ```
 design-tokens/   tokens.json · tokens.css · tailwind.theme.css · showcase.html · DESIGN_TOKENS.md
-web/             index.html · customize.html · styles.css · catalog.js · app.js
-                 configurator.js · hy4-flash.js · serve.mjs · api/hy4-flash.example.mjs
+web/             index.html · customize.html · styles.css · catalog.js · logic.js · app.js
+                 configurator.js · hy4-flash.js · api-client.js · cart.js · serve.mjs
+server/          api.mjs · store.mjs · db.mjs · catalog-store.mjs
 db/              schema.sql · seed.sql
-docs/            ARCHITECTURE.md
+test/            logic.test.js
+docs/            ARCHITECTURE.md · OPTIMIZATION.md
 ```
 
 ## 參考

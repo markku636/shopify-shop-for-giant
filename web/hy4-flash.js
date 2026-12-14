@@ -9,17 +9,17 @@
  * tasks (size hints, build naming, spec copy, ride-match Q&A). Long-horizon
  * software engineering stays on the flagship model.
  *
- * Security: never put an API key in this file. For the prototype, set
- * window.HY4_FLASH_ENDPOINT to a same-origin server proxy (see
- * api/hy4-flash.example.mjs). With no endpoint configured, all helpers use
- * deterministic local logic so the storefront still works offline.
+ * Security: never put an API key in this file. `npm run dev` already serves
+ * /api/hy4-flash (server/api.mjs); set window.HY4_FLASH_ENDPOINT to override.
+ * If the proxy is unreachable or no key is configured, every helper falls back
+ * to deterministic local logic so the storefront still works offline.
  */
 
 const HY4Flash = (() => {
   const config = {
     model: 'hy4-flash',
     baseUrl: 'https://api.hunyuan.cloud.tencent.com/v1',
-    endpoint: (typeof window !== 'undefined' && window.HY4_FLASH_ENDPOINT) || '',
+    endpoint: (typeof window !== 'undefined' && window.HY4_FLASH_ENDPOINT) || '/api/hy4-flash',
     temperature: 0.2,
     maxTokens: 160
   };

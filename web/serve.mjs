@@ -7,6 +7,7 @@ import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { join, extname, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { handleApi } from '../server/api.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const PORT = Number(process.env.PORT || 3000);
@@ -21,7 +22,9 @@ const MIME = {
 };
 
 createServer(async (req, res) => {
-  const urlPath = decodeURIComponent((req.url || '/').split('?')[0]);
+  const url = new URL(req.url || '/', `http://localhost:${PORT}`);
+  if (await handleApi(req, res, url)) return;
+  const urlPath = decodeURIComponent(url.pathname);
   let rel = normalize(urlPath).replace(/^[/\\]+/, '');
   if (rel === '' || rel === 'web' || rel === 'web/') rel = 'web/index.html';
   else if (!rel.startsWith('web') && !rel.startsWith('design-tokens') && !rel.startsWith('docs') && !rel.startsWith('db')) rel = 'web/' + rel;
@@ -40,4 +43,5 @@ createServer(async (req, res) => {
 }).listen(PORT, () => {
   console.log(`Giant storefront prototype: http://localhost:${PORT}/`);
   console.log(`Token showcase:             http://localhost:${PORT}/design-tokens/showcase.html`);
+  console.log(`API health:                 http://localhost:${PORT}/api/health`);
 });

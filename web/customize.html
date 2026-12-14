@@ -40,7 +40,7 @@
 
   <div class="config-layout">
     <div class="config-preview">
-      <div class="preview-stage"><img id="preview-img" src="" alt="Custom bike preview"></div>
+      <div class="preview-stage"><img id="preview-img" src="" alt="Custom bike preview" width="400" height="300"></div>
       <div class="preview-bar">
         <div>
           <div class="name" id="build-name">Your build</div>
@@ -56,6 +56,7 @@
 
     <div class="config-panel">
       <div id="option-groups"></div>
+      <p class="hint" id="api-source" style="margin:0">option source: local catalog</p>
 
       <div class="summary">
         <h3>Build summary</h3>
@@ -86,6 +87,8 @@
         </div>
         <div class="answer" id="assistant-answer">選好零件後，我可以依據你的身高建議車架尺寸，並回答重量與價格問題。</div>
       </div>
+
+      <div id="saved-builds"></div>
     </div>
   </div>
 </main>
@@ -98,7 +101,10 @@
 </footer>
 
 <script src="./catalog.js"></script>
+<script src="./logic.js"></script>
+<script src="./api-client.js"></script>
 <script src="./hy4-flash.js"></script>
+<script src="./cart.js"></script>
 <script src="./configurator.js"></script>
 </body>
 </html>

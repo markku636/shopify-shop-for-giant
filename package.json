@@ -1,12 +1,17 @@
 {
   "name": "shopify-shop-for-giant",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "Giant custom-bike storefront prototype: design tokens, PostgreSQL catalog, Hy4 flash simple features",
+  "description": "Giant custom-bike storefront: design tokens, PostgreSQL catalog, API server, Hy4 flash simple features",
   "scripts": {
     "dev": "node web/serve.mjs",
-    "hy4-flash-proxy": "node web/api/hy4-flash.example.mjs",
-    "check": "node --check web/app.js && node --check web/catalog.js && node --check web/configurator.js && node --check web/hy4-flash.js && node --check web/serve.mjs && node -e \"JSON.parse(require('fs').readFileSync('design-tokens/tokens.json','utf8')); console.log('tokens.json OK')\""
+    "test": "node --test test/*.test.js",
+    "check": "node --check web/app.js && node --check web/catalog.js && node --check web/configurator.js && node --check web/hy4-flash.js && node --check web/logic.js && node --check web/api-client.js && node --check web/cart.js && node --check web/serve.mjs && node -e \"JSON.parse(require('fs').readFileSync('design-tokens/tokens.json','utf8')); console.log('tokens.json OK')\"",
+    "db:init": "psql \"$DATABASE_URL\" -f db/schema.sql && psql \"$DATABASE_URL\" -f db/seed.sql",
+    "hy4-flash-proxy": "node web/api/hy4-flash.example.mjs"
+  },
+  "optionalDependencies": {
+    "pg": "^8.13.0"
   },
   "engines": {
     "node": ">=20"
