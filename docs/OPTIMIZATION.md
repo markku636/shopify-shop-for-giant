@@ -76,9 +76,13 @@ chrome --headless=new --disable-gpu --no-sandbox --virtual-time-budget=12000 \
 
 Latest result: cart badge `1`, drawer opens and closes, search finds 2 results for `gravel` (first: Revolt Advanced 0), Escape closes the overlay.
 
+## Cart summary hardening (2026-12-15)
+
+Found a real bug while re-verifying `POST /api/cart/summary`: a negative or non-numeric `quantity` produced a negative or `null` total (`quantity:-2` → `-700000`, `quantity:"abc"` → `null`). `summarizeCart` now normalizes quantities to integers 1–999, requires non-negative safe-integer prices, marks invalid lines with `errors`, and excludes them from the total. Added `test/cart-summary.test.js` (7 cases). Re-verified: check ✓, tests 18/18 ✓, all API endpoints 200, headless browser harness ✓, valid cart total still `$7,000` for 2 × Propel Advanced 1.
+
 ## Still unverified / next
 
-1. Real Hy4 flash call with `HY4_FLASH_API_KEY` (no key in this environment).
+1. Real Hy4 flash call with `HY4_FLASH_API_KEY` (no key in this environment; `POST /api/hy4-flash` correctly returns 503).
 2. Checkout/payment, customer accounts, inventory, i18n catalogs.
 3. Production migration: Next.js 16 Route Handlers, cache tags, zod argument parsing, answer-engine surface (see `docs/ARCHITECTURE.md`).
-4. Re-run the harness after any UI change; stop the temporary PG container (`docker rm -f giant-pg-verify`) when done.
+4. PostgreSQL `db:init` re-run: no `DATABASE_URL` or `psql` in this environment (previous PG round already verified schema/seed via Docker). Stop the temporary PG container (`docker rm -f giant-pg-verify`) if one is started again.

@@ -144,17 +144,39 @@ export async function saveBuild(record) {
 
 /* Cart stays in the browser for the prototype; the server endpoint is a thin
  * validation/summary surface so PG can own totals in the production build. */
+const MAX_CART_QUANTITY = 999;
+
+function normalizeQuantity(value) {
+  const n = typeof value === 'number' ? value : Number(value);
+  return Number.isInteger(n) && n >= 1 && n <= MAX_CART_QUANTITY ? n : null;
+}
+
+function normalizePriceCents(value, fallback) {
+  const raw = value ?? fallback ?? 0;
+  const n = typeof raw === 'number' ? raw : Number(raw);
+  return Number.isSafeInteger(n) && n >= 0 ? n : null;
+}
+
 export async function summarizeCart(items, products) {
   const catalog = new Map(products.map(p => [p.id, p]));
   const lines = items.map(i => {
     const product = catalog.get(i.productId);
+    const quantity = normalizeQuantity(i.quantity ?? 1);
+    const priceCents = normalizePriceCents(i.unitPriceCents, product?.priceCents);
+    const known = Boolean(product || i.customBuildCode);
+    const errors = [];
+    if (!known) errors.push('unknown product');
+    if (quantity === null) errors.push(`quantity must be an integer between 1 and ${MAX_CART_QUANTITY}`);
+    if (priceCents === null) errors.push('unitPriceCents must be a non-negative integer');
     return {
       ...i,
+      quantity: quantity ?? 0,
       name: i.name || product?.name || 'Custom build',
-      unitPriceCents: i.unitPriceCents ?? product?.priceCents ?? 0,
-      valid: Boolean(product || i.customBuildCode)
+      unitPriceCents: priceCents ?? 0,
+      valid: errors.length === 0,
+      ...(errors.length ? { errors } : {})
     };
   });
-  const totalCents = lines.reduce((n, l) => n + l.unitPriceCents * l.quantity, 0);
+  const totalCents = lines.reduce((n, l) => n + (l.valid ? l.unitPriceCents * l.quantity : 0), 0);
   return { items: lines, totalCents, currency: FALLBACK.currency, source: await sourceName() };
 }
